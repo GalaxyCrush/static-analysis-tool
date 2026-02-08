@@ -1,0 +1,37 @@
+[
+    {
+        "vulnerability": "SQL Injection",
+        "sources": ["input", "request.args", "request.form"],
+        "sanitizers": ["execute_parametrized", "escape_string"],
+        "sinks": ["execute", "executemany"],
+        "implicit": "yes"
+    },
+    {
+        "vulnerability": "Command Injection",
+        "sources": ["input", "os.getenv"],
+        "sanitizers": ["shlex.quote"],
+        "sinks": ["os.system", "subprocess.Popen"],
+        "implicit": "yes"
+    },
+    {
+        "vulnerability": "Cross-Site Scripting",
+        "sources": ["input", "request.args"],
+        "sanitizers": ["html.escape"],
+        "sinks": ["render", "write"],
+        "implicit": "no"
+    },
+    {
+        "vulnerability": "Path Traversal",
+        "sources": ["input", "request.args"],
+        "sanitizers": ["os.path.basename", "os.path.normpath"],
+        "sinks": ["open", "os.open"],
+        "implicit": "no"
+    },
+    {
+        "vulnerability": "Unsafe Deserialization",
+        "sources": ["input", "request.data"],
+        "sanitizers": [],
+        "sinks": ["pickle.loads", "yaml.load"],
+        "implicit": "no"
+    }
+]
